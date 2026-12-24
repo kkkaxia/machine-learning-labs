@@ -11,7 +11,7 @@
 # Laboratoria z uczenia maszynowego
 
 Pięć laboratoriów na małych tabelach, w scikit-learn. Wynik każdego modelu stoi obok najprostszego możliwego zgadywania, a każdy błąd oceny
-jest zmierzony. Przy największym z nich model wydaje się trafny w 78% na losowych liczbach, choć poprawna odpowiedź to 50%.
+jest zmierzony. Przy jednym z nich model wydaje się trafny w 78% na losowych liczbach, choć poprawna odpowiedź to 50%.
 
 [Laboratoria](#laboratoria) | [Błędy oceny](#ile-dodaje-błąd-oceny) | [Znalezione błędy](#błędy-znalezione-przy-przepisywaniu) | [Uruchomienie](#uruchomienie) | [Struktura](#struktura)
 
@@ -29,7 +29,7 @@ Opisy laboratoriów są po angielsku.
 <td><a href="labs/05_classifiers/README.md"><img src="docs/cards/05_classifiers.png" alt="Wyniki czterech klasyfikatorów z powtórzonymi wierszami i bez nich" width="100%"></a><br><b><a href="labs/05_classifiers/README.md">5. Porównanie klasyfikatorów</a></b><br>W 100 pojedynczych podziałach każdy z pięciu modeli choć raz był najlepszy.</td>
 </tr>
 <tr>
-<td><a href="labs/06_prices/README.md"><img src="docs/cards/06_prices.png" alt="Cena przewidziana i prawdziwa dla 201 samochodów" width="100%"></a><br><b><a href="labs/06_prices/README.md">6. Ceny samochodów</a></b><br>Regresja liniowa myli się średnio o 1653 dolary, a dla nieznanej marki o 3408. Mediana ceny myli się o 5499.</td>
+<td><a href="labs/06_prices/README.md"><img src="docs/cards/06_prices.png" alt="Cena przewidziana i prawdziwa dla 201 samochodów, każda marka przewidziana bez wcześniejszych przykładów" width="100%"></a><br><b><a href="labs/06_prices/README.md">6. Ceny samochodów</a></b><br>Regresja liniowa myli się średnio o 1653 dolary, a dla nieznanych marek o 3408 (wykres). Mediana ceny myli się o 5499.</td>
 <td><a href="#ile-dodaje-błąd-oceny"><img src="docs/cards/07_mistakes.png" alt="Sześć par wyników z błędem oceny i bez niego" width="100%"></a><br><b><a href="#ile-dodaje-błąd-oceny">Wszystkie błędy na jednym wykresie</a></b><br>Od zera do 29 punktów. Krok po kroku pokazuje to <a href="notebooks/tour.ipynb">notatnik</a>.</td>
 </tr>
 </table>
@@ -61,7 +61,7 @@ Pierwsze wersje to notatniki. W późniejszych był już pipeline i walidacja kr
 | 3 | w tekście wynik innej tabeli win, numer wiersza wśród kolumn | w tekście 55%, w obliczeniach 43% | 46% na właściwych kolumnach |
 | 3 | 8-bitowy wynik filtrów Prewitta i Robertsa | zgubiona połowa pikseli krawędzi | różnice ze znakiem |
 | 3 | usunięte wszystkie stop words, także „not” | 80,2% przy ocenie wydźwięku, z przeczeniami 83,4% | przeczenia zostają |
-| 4 | dwa modele porównane przez AUC na 50 rzadkich przypadkach, wniosek odwrotny do wyniku | 0,8436 i 0,8493 to za mała różnica | 25 części testowych i przedział |
+| 4 | dwa modele porównane przez AUC na 50 rzadkich przypadkach, kolejność odwrotna niż w wyniku | 0,8436 i 0,8493 to za mała różnica | 25 części testowych i przedział |
 
 ## Uruchomienie
 

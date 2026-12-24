@@ -89,7 +89,7 @@ def new_makes(ax) -> None:
     """Every car priced by a model that has not seen its make."""
     X, price = data.cars()
     splits = evaluate.make_splits(price, groups=X["make"], classes=False, repeats=1)
-    guess = cross_val_predict(models.regressors(X)["linear, log of price"], X, price, cv=splits)
+    guess = cross_val_predict(models.regressors(X)["linear, all columns"], X, price, cv=splits)
     ax.plot([5, 46], [5, 46], color=kz.QUIET, linewidth=3)
     ax.plot(price / 1000, guess / 1000, "o", color=kz.SERIES[0], alpha=0.65, markersize=8, markeredgewidth=0)
     ax.set(xlim=(4, 47), ylim=(3, 47), xticks=[10, 20, 30, 40], yticks=[10, 20, 30, 40])

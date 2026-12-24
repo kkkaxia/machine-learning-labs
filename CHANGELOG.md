@@ -21,7 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 - Lab 3: removing stop words removed "not". Accuracy on sentences goes from 80.2% to 83.4% when negations are kept.
 - Lab 3: the yearly cycle was read from a spectrum with the trend left in, where longer periods are stronger. The trend is now subtracted first.
 - Lab 3: the text counted 2484 adults and 743 young adults, the output 2513 and 714.
-- Lab 4: the text called the model with AUC 0.8436 better than the one with 0.8493. The difference is too small for 50 rare cases.
+- Lab 4: the text gave a slightly higher AUC to the model with 0.8436 than to the one with 0.8493. The difference is too small for 50 rare cases.
 
 ### Added
 

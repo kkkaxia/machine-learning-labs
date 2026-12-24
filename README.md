@@ -11,7 +11,7 @@
 # Machine learning labs
 
 Five labs on small tables, with scikit-learn. Every model is scored next to the simplest possible guess, and every evaluation mistake is measured.
-The largest one makes a model look 78% accurate on random numbers, where the right answer is 50%.
+One of them makes a model look 78% accurate on random numbers, where the right answer is 50%.
 
 [Labs](#labs) | [Evaluation mistakes](#what-an-evaluation-mistake-adds) | [Mistakes found](#mistakes-found-while-rewriting) | [Run it](#run-it) | [Structure](#structure)
 
@@ -27,7 +27,7 @@ The largest one makes a model look 78% accurate on random numbers, where the rig
 <td><a href="labs/05_classifiers/README.md"><img src="docs/cards/05_classifiers.png" alt="Scores of four classifiers with copied rows and without them" width="100%"></a><br><b><a href="labs/05_classifiers/README.md">5. Comparing classifiers</a></b><br>In 100 single splits every one of five models was the best at least once.</td>
 </tr>
 <tr>
-<td><a href="labs/06_prices/README.md"><img src="docs/cards/06_prices.png" alt="Predicted price against the real price of 201 cars" width="100%"></a><br><b><a href="labs/06_prices/README.md">6. Prices of cars</a></b><br>Linear regression errs by 1653 dollars, or by 3408 for a make it has never seen. The median price errs by 5499.</td>
+<td><a href="labs/06_prices/README.md"><img src="docs/cards/06_prices.png" alt="Predicted price against the real price of 201 cars, every make predicted without seeing it before" width="100%"></a><br><b><a href="labs/06_prices/README.md">6. Prices of cars</a></b><br>Linear regression errs by 1653 dollars on average, and by 3408 for makes it has never seen (chart). The median price errs by 5499.</td>
 <td><a href="#what-an-evaluation-mistake-adds"><img src="docs/cards/07_mistakes.png" alt="Six pairs of scores with and without an evaluation mistake" width="100%"></a><br><b><a href="#what-an-evaluation-mistake-adds">All mistakes in one chart</a></b><br>From nothing to 29 points. Step by step in the <a href="notebooks/tour.ipynb">notebook</a>.</td>
 </tr>
 </table>
@@ -59,7 +59,7 @@ The first versions are notebooks. The later ones already used pipelines and cros
 | 3 | result of another wine table in the text, row number among the columns | 55% written, 43% calculated | 46% on the right columns |
 | 3 | 8-bit output of the Prewitt and Roberts filters | half of the edge pixels lost | signed differences |
 | 3 | every stop word removed, "not" as well | 80.2% on sentiment, 83.4% with negations | negations are kept |
-| 4 | two models compared by AUC on 50 rare cases, conclusion opposite to the output | 0.8436 and 0.8493 are not a difference | 25 test parts and an interval |
+| 4 | two models compared by AUC on 50 rare cases, ranking opposite to the output | 0.8436 and 0.8493 are not a difference | 25 test parts and an interval |
 
 ## Run it
 

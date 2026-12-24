@@ -24,11 +24,13 @@ Threshold 0.5, 5-fold cross-validation repeated five times.
 
 ## Two results of the first version
 
-- Two models of stroke risk had AUC 0.8436 and 0.8493 on one test part with 50 rare cases. The text said that the first was better by AUC and the
-  second by accuracy and F1. The output showed the opposite. Both differences are far too small for such a test part. The same question asked on
-  thyroid tests, whether age groups help a model that already knows the age, gives a difference within noise.
+- Two models of stroke risk had AUC 0.8436 and 0.8493 on one test part with 50 rare cases. The text called
+  them very close, but gave the first a slightly better AUC and the second a better accuracy and F1. The output showed the opposite, and the
+  differences are too small for such a test part anyway. The same question asked on thyroid tests, whether age groups help a model that already
+  knows the age, gives a difference within noise.
 - For water quality AUC was 0.5475. A model that guesses at random has a standard deviation of 0.023 on a test part of this size, so the result is
-  about two deviations above a guess. Nothing useful was learned there. No open replacement was found for this table, so the experiment is not repeated.
+  about two deviations above a guess. The first version also called it close to random and blamed nonlinear dependences, but did not test a nonlinear
+  model. No open replacement was found for this table, so the experiment is not repeated.
 
 ## Code
 
