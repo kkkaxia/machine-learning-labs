@@ -25,12 +25,12 @@ Opisy laboratoriów są po angielsku.
 <td width="50%"><a href="labs/03_features/README.md"><img src="docs/cards/03_features.png" alt="Krawędzie zdjęcia, w prawej połowie z obciętymi ujemnymi różnicami" width="100%"></a><br><b><a href="labs/03_features/README.md">3. Cechy</a></b><br>Zdania, obrazy, szeregi czasowe. Filtr z 8-bitowym wynikiem gubi połowę pikseli krawędzi na zdjęciu.</td>
 </tr>
 <tr>
-<td><a href="labs/04_logistic/README.md"><img src="docs/cards/04_logistic.png" alt="Dwa słupki: 97% poprawnych odpowiedzi, 61% znalezionych chorych" width="100%"></a><br><b><a href="labs/04_logistic/README.md">4. Regresja logistyczna</a></b><br>Dokładność 97%, a 39% chorych jest pominiętych. Próg wybrany na części uczącej pozwala znaleźć 90% z nich.</td>
+<td><a href="labs/04_logistic/README.md"><img src="docs/cards/04_logistic.png" alt="Dwa słupki: 97% poprawnych odpowiedzi, 61% znalezionych chorych" width="100%"></a><br><b><a href="labs/04_logistic/README.md">4. Regresja logistyczna</a></b><br>Dokładność 97%, a 39% chorych jest pominiętych. Niższy próg znajduje 89% z nich, ale tylko 30% zgłoszeń jest wtedy trafnych.</td>
 <td><a href="labs/05_classifiers/README.md"><img src="docs/cards/05_classifiers.png" alt="Wyniki czterech klasyfikatorów z powtórzonymi wierszami i bez nich" width="100%"></a><br><b><a href="labs/05_classifiers/README.md">5. Porównanie klasyfikatorów</a></b><br>W 100 pojedynczych podziałach każdy z pięciu modeli choć raz był najlepszy.</td>
 </tr>
 <tr>
-<td><a href="labs/06_prices/README.md"><img src="docs/cards/06_prices.png" alt="Cena przewidziana i prawdziwa dla 201 samochodów, każda marka przewidziana bez wcześniejszych przykładów" width="100%"></a><br><b><a href="labs/06_prices/README.md">6. Ceny samochodów</a></b><br>Regresja liniowa myli się średnio o 1653 dolary, a dla nieznanych marek o 3408 (wykres). Mediana ceny myli się o 5499.</td>
-<td><a href="#ile-dodaje-błąd-oceny"><img src="docs/cards/07_mistakes.png" alt="Sześć par wyników z błędem oceny i bez niego" width="100%"></a><br><b><a href="#ile-dodaje-błąd-oceny">Wszystkie błędy na jednym wykresie</a></b><br>Od zera do 29 punktów. Krok po kroku pokazuje to <a href="notebooks/tour.ipynb">notatnik</a>.</td>
+<td><a href="labs/06_prices/README.md"><img src="docs/cards/06_prices.png" alt="Cena przewidziana i prawdziwa dla 201 samochodów, każda marka przewidziana bez wcześniejszych przykładów" width="100%"></a><br><b><a href="labs/06_prices/README.md">6. Ceny samochodów</a></b><br>Regresja liniowa myli się średnio o 1795 dolarów, a dla nieznanych marek o 4027 (wykres). Mediana ceny myli się o 5496.</td>
+<td><a href="#ile-dodaje-błąd-oceny"><img src="docs/cards/07_mistakes.png" alt="Sześć par wyników z błędem oceny i bez niego" width="100%"></a><br><b><a href="#ile-dodaje-błąd-oceny">Wszystkie błędy na jednym wykresie</a></b><br>Od zera do 33 punktów. Krok po kroku pokazuje to <a href="notebooks/tour.ipynb">notatnik</a>.</td>
 </tr>
 </table>
 
@@ -44,7 +44,7 @@ Ten sam model jest oceniony dwa razy: z błędem w ocenie i bez niego.
 
 - **Wybór kolumn przed podziałem danych** dodaje 29 punktów przy 10 000 losowych kolumn. Przy 3772 pacjentach i 22 kolumnach nie dodaje nic, co dałoby się zmierzyć.
 - **Powtórzone wiersze po obu stronach podziału** dodają 10 punktów F1 modelowi k-NN i 9 lasowi losowemu. Dla pozostałych modeli zysk mieści się w szumie.
-- **Marki znane z części uczącej** sprawiają, że regresja liniowa usuwa 70% błędu mediany, a dla nowych marek 44%. Jest to błąd tylko wtedy, gdy
+- **Marki znane z części uczącej** sprawiają, że regresja liniowa usuwa 67% błędu mediany, a dla nowych marek 34%. Jest to błąd tylko wtedy, gdy
   model ma być używany dla nowych marek.
 - **Najlepszy wynik z szukania parametrów** był tu zawyżony o 2 punkty, czyli w granicach szumu.
 
@@ -74,7 +74,7 @@ python labs/02_preparation/run.py
 ```
 
 Każde laboratorium ma własny skrypt `run.py`, który zapisuje obok siebie `figure.png` i `results.json`. Dane są w repozytorium, więc nic nie jest
-pobierane. Najdłużej, około pół minuty, działa laboratorium 5.
+pobierane. Najdłużej, około minuty, działa laboratorium 6.
 
 Testy: `pytest`. Uruchamiają wszystkie laboratoria od nowa i porównują liczby z zapisanymi. Notatnik sprawdza `pytest --nbmake notebooks`.
 
@@ -98,7 +98,7 @@ tests/           małe przykłady z odpowiedziami policzonymi ręcznie
 
 - Tabele są małe i stare. Wyniki mówią, jak oceniać model, a nie jak dobry byłby na dzisiejszych danych.
 - Większości tabel z zajęć nie można było opublikować. Zastępują je otwarte tabele do tych samych zadań, dlatego liczby różnią się od pierwszych notatników.
-- Porównane są tylko proste modele, a parametry były szukane tylko dla SVM.
+- Porównane są tylko proste modele, a parametry były szukane tylko dla SVM i regresji grzbietowej (ridge).
 
 ## O projekcie
 

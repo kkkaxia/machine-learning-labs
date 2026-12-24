@@ -1,6 +1,7 @@
 # Lab 5: comparing classifiers
 
-Five classifiers on red wine in three classes of quality, and on iris flowers.
+Five classifiers on red wine in three classes of quality, and on iris flowers. The settings come from the first version, but the forest has 100 trees
+instead of 300.
 
 ![F1 of six models with copied wines on both sides of the split and on one side, and how often each model was the best in 100 single splits](figure.png)
 

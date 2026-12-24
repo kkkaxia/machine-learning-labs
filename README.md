@@ -23,12 +23,12 @@ One of them makes a model look 78% accurate on random numbers, where the right a
 <td width="50%"><a href="labs/03_features/README.md"><img src="docs/cards/03_features.png" alt="Edges of a photo, right half with negative differences cut off" width="100%"></a><br><b><a href="labs/03_features/README.md">3. Features</a></b><br>Sentences, pictures, time series. An 8-bit filter loses half of the edge pixels of a photo.</td>
 </tr>
 <tr>
-<td><a href="labs/04_logistic/README.md"><img src="docs/cards/04_logistic.png" alt="Two bars: 97% right answers, 61% of the sick patients found" width="100%"></a><br><b><a href="labs/04_logistic/README.md">4. Logistic regression</a></b><br>97% accuracy, and 39% of the sick patients are missed. Choosing the threshold on the training part finds 90% of them.</td>
+<td><a href="labs/04_logistic/README.md"><img src="docs/cards/04_logistic.png" alt="Two bars: 97% right answers, 61% of the sick patients found" width="100%"></a><br><b><a href="labs/04_logistic/README.md">4. Logistic regression</a></b><br>97% accuracy, and 39% of the sick patients are missed. A lower threshold finds 89% of them, but only 30% of its reports are right.</td>
 <td><a href="labs/05_classifiers/README.md"><img src="docs/cards/05_classifiers.png" alt="Scores of four classifiers with copied rows and without them" width="100%"></a><br><b><a href="labs/05_classifiers/README.md">5. Comparing classifiers</a></b><br>In 100 single splits every one of five models was the best at least once.</td>
 </tr>
 <tr>
-<td><a href="labs/06_prices/README.md"><img src="docs/cards/06_prices.png" alt="Predicted price against the real price of 201 cars, every make predicted without seeing it before" width="100%"></a><br><b><a href="labs/06_prices/README.md">6. Prices of cars</a></b><br>Linear regression errs by 1653 dollars on average, and by 3408 for makes it has never seen (chart). The median price errs by 5499.</td>
-<td><a href="#what-an-evaluation-mistake-adds"><img src="docs/cards/07_mistakes.png" alt="Six pairs of scores with and without an evaluation mistake" width="100%"></a><br><b><a href="#what-an-evaluation-mistake-adds">All mistakes in one chart</a></b><br>From nothing to 29 points. Step by step in the <a href="notebooks/tour.ipynb">notebook</a>.</td>
+<td><a href="labs/06_prices/README.md"><img src="docs/cards/06_prices.png" alt="Predicted price against the real price of 201 cars, every make predicted without seeing it before" width="100%"></a><br><b><a href="labs/06_prices/README.md">6. Prices of cars</a></b><br>Linear regression errs by 1795 dollars on average, and by 4027 for makes it has never seen (chart). The median price errs by 5496.</td>
+<td><a href="#what-an-evaluation-mistake-adds"><img src="docs/cards/07_mistakes.png" alt="Six pairs of scores with and without an evaluation mistake" width="100%"></a><br><b><a href="#what-an-evaluation-mistake-adds">All mistakes in one chart</a></b><br>From nothing to 33 points. Step by step in the <a href="notebooks/tour.ipynb">notebook</a>.</td>
 </tr>
 </table>
 
@@ -42,7 +42,7 @@ The same model is scored twice, with a mistake in the evaluation and without it.
 
 - **Choosing columns before the split** adds 29 points on 10 000 random columns. On 3772 patients with 22 columns it adds nothing that can be measured.
 - **Copied rows on both sides of the split** add 10 points of F1 to k-NN and 9 to the random forest. For the other models the gain is within noise.
-- **Makes known from training** let linear regression remove 70% of the baseline error. For new makes it removes 44%. This is a mistake only if the
+- **Makes known from training** let linear regression remove 67% of the baseline error. For new makes it removes 34%. This is a mistake only if the
   model is going to be used on new makes.
 - **The best score of a parameter search** was 2 points too high here, which is within noise.
 
@@ -72,7 +72,7 @@ python labs/02_preparation/run.py
 ```
 
 Every lab has its own `run.py`, which writes `figure.png` and `results.json` next to itself. The data is in the repository, so nothing is downloaded.
-The slowest lab is number 5, about half a minute.
+The slowest lab is number 6, about a minute.
 
 Tests: `pytest`. They run all labs again and compare the numbers with the saved ones. The notebook is checked with `pytest --nbmake notebooks`.
 
@@ -96,7 +96,7 @@ tests/           small examples with answers calculated by hand
 
 - The tables are small and old. The scores say how to evaluate a model, not how good one could be on current data.
 - Most tables from class could not be published. They are replaced with open ones for the same task, so the numbers differ from the first notebooks.
-- Only simple models are compared, and only SVM had its parameters searched.
+- Only simple models are compared, and parameters were searched only for SVM and ridge.
 
 ## About
 

@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 - Notebooks became one package, `mllabs`, with a script, a page and saved numbers for every lab.
 - Every model is compared with the simplest guess, on 25 test parts instead of one, and a difference is reported with its interval.
-- Identical rows always stay on the same side of a split.
+- Identical rows stay on the same side of every split, also when a threshold is chosen. The only exception is the experiment that measures what copies add.
 - Tables from class are replaced with open ones from UCI for the same tasks, so the numbers differ from the notebooks.
 
 ### Fixed
@@ -25,6 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 ### Added
 
+- Lab 6: ridge next to linear regression, and every comparison repeated with ten other ways of dividing the cars.
 - Choice of a threshold for a wanted recall or for known costs (lab 4), nested search of parameters (lab 5), makes never seen in training (lab 6).
 - Made-up data with known answers: random labels, copied rows, two overlapping clouds, planted prices.
 - Tests with answers calculated by hand, a test that the choice of parameters never sees the test part, and a test that every saved number can be

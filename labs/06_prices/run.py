@@ -16,13 +16,14 @@ HERE = Path(__file__).parent
 TREES = 100
 ERROR = "neg_mean_absolute_error"
 RANDOM, NEW_MAKE = "random split", "make never seen"
+OTHER_SEEDS = range(100, 200, 10)  # is a conclusion the same when the cars are divided in another way?
 
 
-def errors(X, price) -> dict[str, dict[str, dict[str, np.ndarray]]]:
-    """Mean absolute error and R2 of every model, once per test part."""
+def errors(X, price, seed: int = evaluate.SEED) -> dict[str, dict[str, dict[str, np.ndarray]]]:
+    """Mean absolute error and R2 of every model, once per test part. Identical cars stay on one side."""
     kinds = {
-        RANDOM: evaluate.make_splits(price, classes=False),
-        NEW_MAKE: evaluate.make_splits(price, groups=X["make"], classes=False),
+        RANDOM: evaluate.make_splits(price, groups=evaluate.same_rows(X), classes=False, seed=seed),
+        NEW_MAKE: evaluate.make_splits(price, groups=X["make"], classes=False, seed=seed),
     }
     return {
         kind: {
@@ -46,6 +47,50 @@ def describe(found: dict) -> dict:
     }
 
 
+def questions(found: dict) -> dict[str, evaluate.Difference]:
+    """The comparisons this lab talks about, in dollars."""
+
+    def error(kind: str, name: str) -> np.ndarray:
+        return -found[kind][name][ERROR]
+
+    added = {
+        f"error added by a make never seen, {name}": evaluate.compare(
+            error(RANDOM, name), error(NEW_MAKE, name), paired=False
+        )
+        for name in found[RANDOM]
+    }
+    pairs = ((models.LINEAR, models.RIDGE), (models.RIDGE, models.RIDGE_LOG), (models.RIDGE_LOG, models.FOREST))
+    return added | {
+        f"{second} against {first}, {kind}": evaluate.compare(error(kind, first), error(kind, second))
+        for first, second in pairs
+        for kind in found
+    }
+
+
+def other_seeds(X, price) -> dict:
+    """The same questions on ten other ways of dividing the cars."""
+    rounds = [errors(X, price, seed) for seed in OTHER_SEEDS]
+    answers = [questions(found) for found in rounds]
+    return {
+        "ways of dividing the cars": len(rounds),
+        "error, lowest and highest": {
+            kind: {name: _ends([-found[kind][name][ERROR].mean() for found in rounds]) for name in rounds[0][kind]}
+            for kind in rounds[0]
+        },
+        "answers": {
+            question: {
+                "lowest and highest": _ends([answer[question].mean for answer in answers]),
+                "times larger than noise": sum(not answer[question].within_noise for answer in answers),
+            }
+            for question in answers[0]
+        },
+    }
+
+
+def _ends(values: list[float]) -> list[float]:
+    return [min(values), max(values)]
+
+
 def planted() -> dict:
     """Prices built from known coefficients: does the regression give them back?"""
     X, price = synthetic.prices(1000, 1500, np.random.default_rng(6))
@@ -59,7 +104,7 @@ def planted() -> dict:
 
 
 def draw(results: dict) -> None:
-    fig, ax = plt.subplots(figsize=(11, 5.2))
+    fig, ax = plt.subplots(figsize=(11, 6))
     names = list(results[RANDOM])
     for kind, shift, color in ((RANDOM, -0.17, kz.SERIES[0]), (NEW_MAKE, 0.17, kz.SERIES[1])):
         values = [results[kind][name]["error, $"]["mean"] for name in names]
@@ -77,7 +122,7 @@ def draw(results: dict) -> None:
     ax.legend(loc="lower right", labelcolor=kz.INK)
     kz.title(
         ax,
-        "For a make it has never seen, linear regression errs twice as much",
+        "For a make it has never seen, linear regression errs more than twice as much",
         "Mean error in dollars, 201 cars of 1985, 22 makes. The median price needs no model at all.",
     )
     kz.save(fig, HERE / "figure.png")
@@ -90,9 +135,6 @@ def main() -> None:
     results = {kind: describe(values) for kind, values in found.items()}
     draw(results)
 
-    def gap(kind: str, first: str, second: str) -> dict:
-        return evaluate.compare(-found[kind][first][ERROR], -found[kind][second][ERROR]).report()
-
     report.save(
         HERE,
         {
@@ -100,14 +142,8 @@ def main() -> None:
             "makes": X["make"].nunique(),
             "median price, $": price.median(),
             **results,
-            "log of price against price": {
-                kind: gap(kind, "linear, all columns", "linear, log of price") for kind in found
-            },
-            "forest against log of price": {kind: gap(kind, "linear, log of price", "random forest") for kind in found},
-            "error added by a make never seen, $": {
-                name: evaluate.compare(-found[RANDOM][name][ERROR], -values[ERROR], paired=False).report()
-                for name, values in found[NEW_MAKE].items()
-            },
+            "differences, $": {question: answer.report() for question, answer in questions(found).items()},
+            "divided in other ways, $": other_seeds(X, price),
             "planted coefficients": planted(),
         },
     )

@@ -20,10 +20,16 @@ from mllabs.prepare import pipeline
 
 BASELINE = "largest class"
 MEDIAN = "median price"
+LINEAR = "linear regression"
+RIDGE, RIDGE_LOG = "ridge", "ridge, log of price"
+FOREST = "random forest"
 
 
 def classifiers(*, neighbours: int = 15, depth: int = 6, leaf: int = 10, trees: int = 200) -> dict:
-    """Five classifiers with the settings of the first version, after the simplest possible answer."""
+    """Five classifiers after the simplest possible answer.
+
+    The settings come from the first version of lab 5, except for the forest: it had 300 trees there.
+    """
     return {
         BASELINE: DummyClassifier(strategy="most_frequent"),
         "decision tree": DecisionTreeClassifier(
@@ -47,12 +53,13 @@ def _log(model) -> TransformedTargetRegressor:
 
 
 def regressors(X: pd.DataFrame, *, trees: int = 200) -> dict:
-    """Models of the price. The single best column is chosen again in every training part."""
+    """Models of the price. The best column and the penalty of ridge are chosen again in every training part."""
     ridge = RidgeCV(np.logspace(-2, 3, 11))
     return {
         MEDIAN: DummyRegressor(strategy="median"),
         "line, one column": pipeline(X, SelectKBest(f_regression, k=1), LinearRegression()),
-        "linear, all columns": pipeline(X, ridge),
-        "linear, log of price": _log(pipeline(X, ridge)),
-        "random forest": pipeline(X, RandomForestRegressor(trees, random_state=SEED, n_jobs=2)),
+        LINEAR: pipeline(X, LinearRegression()),
+        RIDGE: pipeline(X, ridge),
+        RIDGE_LOG: _log(pipeline(X, ridge)),
+        FOREST: pipeline(X, RandomForestRegressor(trees, random_state=SEED, n_jobs=2)),
     }

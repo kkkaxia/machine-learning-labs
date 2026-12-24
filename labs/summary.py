@@ -7,7 +7,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from mllabs import report
+from mllabs import models, report
 from mllabs import style as kz
 
 LABS = Path(__file__).parent
@@ -30,15 +30,20 @@ def mistakes() -> list[dict]:
         one, both = found["copies on one side"]["mean"], found["copies on both sides"]["mean"]
         return row(f"copied wines on both sides,\n{model}", "F1", one, both, found["gain from copies"]["verdict"])
 
-    known, new = (
-        cars[k]["linear, all columns"]["error of the median removed"] for k in ("random split", "make never seen")
-    )
+    known, new = (cars[k][models.LINEAR]["error of the median removed"] for k in ("random split", "make never seen"))
     return [
         row(
             "columns chosen before the split,\n10 000 random columns",
             "accuracy",
             noise[honest]["mean"],
             noise[early]["mean"],
+        ),
+        row(
+            "columns chosen before the split,\n22 columns, 3772 patients",
+            "AUC",
+            patients[honest]["mean"],
+            patients[early]["mean"],
+            patients["gain from the leak"]["verdict"],
         ),
         row("makes already known to the model,\nlinear regression of the price", "error removed", new, known),
         copied("k-NN"),
@@ -49,13 +54,6 @@ def mistakes() -> list[dict]:
             search["the same model on unseen wines"]["mean"],
             search["score promised by the search"]["mean"],
             search["promised too much"]["verdict"],
-        ),
-        row(
-            "columns chosen before the split,\n22 columns, 3772 patients",
-            "AUC",
-            patients[honest]["mean"],
-            patients[early]["mean"],
-            patients["gain from the leak"]["verdict"],
         ),
     ]
 
@@ -80,8 +78,8 @@ def main() -> None:
     fig, ax = plt.subplots(figsize=(10.5, 5.6))
     draw(ax, rows)
     ax.set_yticks(range(len(rows)), [row["name"] for row in rows], color=kz.INK)
-    ax.set(xlim=(40, 112), xlabel="score, %")
-    ax.set_xticks(range(40, 101, 10))
+    ax.set(xlim=(30, 112), xlabel="score, %")
+    ax.set_xticks(range(30, 101, 10))
     ax.legend(loc="lower left", bbox_to_anchor=(-0.02, 0.98), ncol=2, labelcolor=kz.INK, handletextpad=0.1)
     x = ax.get_position().x0 - 0.27
     kz.heading(fig, "The same mistake can add 29 points or nothing", "Every pair is one model scored twice. "
