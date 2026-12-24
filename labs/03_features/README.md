@@ -19,8 +19,9 @@ The usual list of stop words contains "not", so "not good" becomes "good". Putti
 
 ## Pictures
 
-`cv2.filter2D` with 8-bit output replaces negative differences with 0, so edges that go from bright to dark in one direction disappear. On a photo of a
-cameraman 49.8% of the edge pixels remain, on a drawn square 51.7%. In the first version the Sobel operator kept the signs, while Prewitt and
+`cv2.filter2D` with 8-bit output replaces negative differences with 0, so edges that go from bright to dark in one direction disappear. If a
+pixel counts as an edge when its gradient is longer than 150, 49.8% of the edge pixels remain on a photo of a cameraman. The share depends a little on
+this limit: 52.3% at 60 and 47.1% at 250. On a drawn square 51.7% remain. In the first version the Sobel operator kept the signs, while Prewitt and
 Roberts lost them. The conclusion that Sobel gives the clearest outlines was partly an effect of this difference.
 
 ## Time series

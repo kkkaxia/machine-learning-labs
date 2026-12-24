@@ -28,12 +28,12 @@ def model(X, *, balanced: bool = False):
     return prepare.pipeline(X, LogisticRegression(class_weight="balanced" if balanced else None, max_iter=5000))
 
 
-def threshold_from_training_part(X, y, splits) -> dict:
+def threshold_from_training_part(X, y, cases, splits) -> dict:
     """Choose the threshold without the test part, then see what it does there."""
     chosen, found = [], []
     for train, test in splits:
         X_train, y_train = X.iloc[train], y.iloc[train]
-        inner = thresholds.unseen_probabilities(model(X), X_train, y_train)
+        inner = thresholds.unseen_probabilities(model(X), X_train, y_train, groups=cases[train])
         chosen.append(thresholds.threshold_for_recall(y_train, inner, WANTED))
         probability = model(X).fit(X_train, y_train).predict_proba(X.iloc[test])[:, 1]
         found.append(thresholds.decide(y.iloc[test], probability, chosen[-1]))
@@ -45,7 +45,8 @@ def threshold_from_training_part(X, y, splits) -> dict:
 
 
 def study(X, y) -> dict:
-    splits = evaluate.make_splits(y, groups=evaluate.same_rows(X))
+    cases = evaluate.same_rows(X)
+    splits = evaluate.make_splits(y, groups=cases)
     plain = evaluate.scores(model(X), X, y, splits, METRICS)
     balanced = evaluate.scores(model(X, balanced=True), X, y, splits, METRICS)
     return {
@@ -55,7 +56,7 @@ def study(X, y) -> dict:
         "threshold 0.5": {name: evaluate.summary(values) for name, values in plain.items()},
         "balanced weights": {name: evaluate.summary(values) for name, values in balanced.items()},
         "AUC gained by balanced weights": evaluate.compare(plain["roc_auc"], balanced["roc_auc"]).report(),
-        f"threshold for {WANTED:.0%} recall": threshold_from_training_part(X, y, splits),
+        f"threshold for {WANTED:.0%} recall": threshold_from_training_part(X, y, cases, splits),
     }
 
 
@@ -140,7 +141,7 @@ def main() -> None:
     for name, load in TABLES.items():
         X, y = load()
         results[name] = study(X, y)
-        curves[name] = y, thresholds.unseen_probabilities(model(X), X, y)
+        curves[name] = y, thresholds.unseen_probabilities(model(X), X, y, groups=evaluate.same_rows(X))
     draw(results, curves)
     report.save(
         HERE,

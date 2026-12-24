@@ -47,24 +47,24 @@
       },
       "threshold for 90% recall": {
         "threshold": {
-          "mean": 0.0406,
-          "sd": 0.0198
+          "mean": 0.042,
+          "sd": 0.0167
         },
         "recall": {
-          "mean": 0.8952,
-          "sd": 0.0537
+          "mean": 0.8935,
+          "sd": 0.0515
         },
         "precision": {
-          "mean": 0.2933,
-          "sd": 0.0412
+          "mean": 0.2953,
+          "sd": 0.0342
         },
         "accuracy": {
-          "mean": 0.8569,
-          "sd": 0.0299
+          "mean": 0.8597,
+          "sd": 0.0247
         },
         "reported": {
-          "mean": 0.1915,
-          "sd": 0.0354
+          "mean": 0.1885,
+          "sd": 0.03
         }
       }
     },
@@ -115,24 +115,24 @@
       },
       "threshold for 90% recall": {
         "threshold": {
-          "mean": 0.1345,
-          "sd": 0.0081
+          "mean": 0.1336,
+          "sd": 0.0111
         },
         "recall": {
-          "mean": 0.904,
-          "sd": 0.0334
+          "mean": 0.9053,
+          "sd": 0.0346
         },
         "precision": {
           "mean": 0.4667,
-          "sd": 0.0194
+          "sd": 0.0208
         },
         "accuracy": {
-          "mean": 0.8227,
-          "sd": 0.0128
+          "mean": 0.8226,
+          "sd": 0.0137
         },
         "reported": {
-          "mean": 0.3037,
-          "sd": 0.0181
+          "mean": 0.3043,
+          "sd": 0.0203
         }
       }
     },
@@ -183,24 +183,24 @@
       },
       "threshold for 90% recall": {
         "threshold": {
-          "mean": 0.7997,
-          "sd": 0.0456
+          "mean": 0.7956,
+          "sd": 0.0482
         },
         "recall": {
-          "mean": 0.897,
-          "sd": 0.0445
+          "mean": 0.8942,
+          "sd": 0.0451
         },
         "precision": {
-          "mean": 0.998,
-          "sd": 0.0071
+          "mean": 0.9989,
+          "sd": 0.0054
         },
         "accuracy": {
-          "mean": 0.961,
-          "sd": 0.0165
+          "mean": 0.9603,
+          "sd": 0.0171
         },
         "reported": {
-          "mean": 0.335,
-          "sd": 0.0182
+          "mean": 0.3335,
+          "sd": 0.0179
         }
       }
     }

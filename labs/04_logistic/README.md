@@ -16,8 +16,8 @@ Threshold 0.5, 5-fold cross-validation repeated five times.
 
 - `class_weight="balanced"` finds 87.3% of the sick patients, and AUC stays the same on all three tables, within noise. The weights act like a lower
   threshold.
-- The threshold can be chosen directly. To find 90% of the sick patients it has to be 0.041, chosen on the training part. On new patients it finds
-  89.5%. The price is that 19.2% of all patients are reported and 29.3% of the reports are right.
+- The threshold can be chosen directly. To find 90% of the sick patients it has to be 0.042, chosen on the training part. On new patients it finds
+  89%. The price is that 19% of all patients are reported and only 30% of the reports are right.
 - For the phone company the same goal gives an accuracy of 82.3%. This is less than always answering "no", and still more useful.
 - When both mistakes have a price, the best threshold follows from a formula. On made-up cases where a missed one costs 9 and a false alarm 1, the
   formula gives 0.1 and the search finds 0.1. The cost per case is 0.44, against 0.76 at the threshold 0.5.

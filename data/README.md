@@ -17,8 +17,10 @@ replacement was found. One number from its notebook is quoted on the page of lab
 
 From Python packages:
 
-- iris and breast cancer (Wisconsin) from scikit-learn, both from UCI, CC BY 4.0
+- [iris](https://doi.org/10.24432/C56C76), [breast cancer (Wisconsin)](https://doi.org/10.24432/C5DW2B) and the
+  [other wine table](https://doi.org/10.24432/C5PC7J) of lab 3 (`load_wine`) from scikit-learn, all from UCI, CC BY 4.0
 - carbon dioxide on Mauna Loa from statsmodels, public domain, instead of the airline passengers
-- photos of a cameraman and of coins from [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html)
+- two photos from [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html): the cameraman by Lav Varshney, CC0, and the coins
+  from the Brooklyn Museum, "no known copyright restrictions"
 
 Known flaws, left in the files: one patient is 455 years old, 240 wines and 300 customers are repeated.

@@ -6,10 +6,10 @@ small monospaced tags and bounding boxes that look like image annotations.
 Usage:
     from mllabs import style as kz
     kz.use()
-    fig, ax = plt.subplots(figsize=kz.WIDE)
+    fig, ax = plt.subplots(figsize=(10, 5.6))
     ax.bar(names, values, color=kz.SERIES[0])
-    kz.title(ax, "Pharmacies per district", "Lublin, OpenStreetMap, May 2026")
-    kz.save(fig, "docs/figures/pharmacies.png")
+    kz.title(ax, "Every model beats the median", "Mean error in dollars")
+    kz.save(fig, "figure.png")
 """
 
 from __future__ import annotations
@@ -19,8 +19,6 @@ from pathlib import Path
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
-from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.patches import Rectangle
 
 INK = "#1e2648"  # text, frames, tags
 PAPER = "#f6f1e6"  # background
@@ -33,13 +31,6 @@ QUIET = "#b9bccb"  # context marks next to one highlighted series
 # Fixed order, never cycled. Checked for colour-blind readers on PAPER.
 # Maps, scatter plots and small multiples may use only the first three.
 SERIES = ["#3d52a8", "#d9560b", "#068c72", "#c98200", "#8c3f80", "#4f86cc"]
-
-SEQUENTIAL = LinearSegmentedColormap.from_list("kz_seq", ["#dfe2ee", "#a3add2", "#6474b4", "#3b4c92", INK])
-DIVERGING = LinearSegmentedColormap.from_list("kz_div", [INK, "#7d8ac0", "#d9d5cc", "#e39a6b", ACCENT])
-
-WIDE = (10, 5.6)
-SQUARE = (8, 8)
-SMALL = (6, 4)
 
 _FONTS = Path(__file__).resolve().parent / "fonts"
 MONO = "IBM Plex Mono"
@@ -139,58 +130,6 @@ def heading(fig, text: str, note: str, *, x: float = 0.0, y: float = 1.0) -> Non
     """Title and note above a whole figure with several panels; y is the bottom of the note."""
     fig.text(x, y + 0.42 / fig.get_figheight(), text, fontsize=17, fontweight="semibold", color=INK, va="bottom")
     fig.text(x, y + 0.12 / fig.get_figheight(), note, fontsize=11, color=MUTED, va="bottom")
-
-
-def box(
-    ax,
-    x: float,
-    y: float,
-    w: float,
-    h: float,
-    label: str | None = None,
-    *,
-    color: str = ACCENT,
-    label_side: str = "top",
-    align: str = "left",
-    size: float = 9,
-) -> None:
-    """Annotation box with corner handles and a label, in data coordinates.
-
-    (x, y) is the lower-left corner on a normal axis and the upper-left corner on an image axis.
-    label_side and align move the label when it would cover something; size scales the whole box.
-    """
-    ax.add_patch(Rectangle((x, y), w, h, fill=False, edgecolor=color, linewidth=size / 5, zorder=6))
-    ax.plot(
-        [x, x + w, x, x + w],
-        [y, y, y + h, y + h],
-        linestyle="none",
-        marker="s",
-        markersize=size / 1.8,
-        markerfacecolor="white",
-        markeredgecolor=color,
-        markeredgewidth=size / 6.5,
-        zorder=7,
-    )
-    if label is None:
-        return
-    inverted = ax.yaxis_inverted()
-    top = min(y, y + h) if inverted else max(y, y + h)
-    bottom = max(y, y + h) if inverted else min(y, y + h)
-    gap = size * 0.6
-    anchor, offset, va = (top, gap, "bottom") if label_side == "top" else (bottom, -gap, "top")
-    ax.annotate(
-        label,
-        xy=(x if align == "left" else x + w, anchor),
-        xytext=(0, offset),
-        textcoords="offset points",
-        ha=align,
-        va=va,
-        fontfamily=MONO,
-        fontsize=size,
-        color="white",
-        zorder=8,
-        bbox=dict(boxstyle="square,pad=0.3", facecolor=color, edgecolor="none"),
-    )
 
 
 def hbar(ax, names, values, *, highlight=(), fmt="{:.0f}", color=SERIES[0], accent=SERIES[1]) -> None:

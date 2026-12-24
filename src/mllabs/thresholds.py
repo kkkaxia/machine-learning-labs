@@ -6,9 +6,9 @@ from dataclasses import dataclass
 
 import numpy as np
 from sklearn.metrics import confusion_matrix
-from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from sklearn.model_selection import cross_val_predict
 
-from mllabs.evaluate import SEED
+from mllabs.evaluate import make_splits
 
 
 @dataclass(frozen=True)
@@ -32,9 +32,12 @@ def decide(y, probability, threshold: float = 0.5) -> Decision:
     )
 
 
-def unseen_probabilities(model, X, y, *, folds: int = 5) -> np.ndarray:
-    """Probability of the rare case for every row, given by a copy of the model that has not seen the row."""
-    inner = StratifiedKFold(folds, shuffle=True, random_state=SEED)
+def unseen_probabilities(model, X, y, *, groups=None, folds: int = 5) -> np.ndarray:
+    """Probability of the rare case for every row, given by a copy of the model that has not seen the row.
+
+    With groups, the copy has not seen any other row of the same group either.
+    """
+    inner = make_splits(y, groups=groups, folds=folds, repeats=1)
     return cross_val_predict(model, X, y, cv=inner, method="predict_proba")[:, 1]
 
 

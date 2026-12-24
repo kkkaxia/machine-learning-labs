@@ -46,7 +46,13 @@
   "share of edges kept after clipping": {
     "square": 0.5167,
     "photo of a cameraman": 0.4976,
-    "photo of coins": 0.496
+    "photo of coins": 0.496,
+    "photo of a cameraman, other limits": {
+      "60": 0.523,
+      "100": 0.5139,
+      "200": 0.4784,
+      "250": 0.4707
+    }
   },
   "seasons": {
     "planted period": 12,

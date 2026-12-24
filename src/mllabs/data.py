@@ -34,7 +34,6 @@ _CARS = [
     "engine size", "fuel system", "bore", "stroke", "compression", "horsepower", "peak rpm", "city mpg",
     "highway mpg", "price",
 ]  # fmt: skip
-LABORATORY = ["TSH", "T3", "TT4", "T4U", "FTI"]
 OLDEST = 120  # years; the thyroid table holds one patient aged 455
 
 

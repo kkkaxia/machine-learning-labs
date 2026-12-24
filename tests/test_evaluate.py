@@ -52,6 +52,19 @@ def test_the_choice_of_a_threshold_uses_only_rows_it_was_given(numbered):
     assert not Witness.seen & set(test)
 
 
+def test_the_choice_of_a_threshold_keeps_copies_together():
+    """1-NN on random labels where every row occurs twice: with the copies apart it would answer from memory."""
+    rng = np.random.default_rng(3)
+    noise, labels = synthetic.noise(3000, 4, rng)
+    X, y, case = synthetic.with_copies(noise, labels, 1.0, rng)
+    loose, strict = (
+        thresholds.decide(y, thresholds.unseen_probabilities(KNeighborsClassifier(1), X, y, groups=groups)).accuracy
+        for groups in (None, case)
+    )
+    assert loose == pytest.approx(0.9, abs=0.03)
+    assert strict == pytest.approx(0.5, abs=0.05)
+
+
 def test_identical_rows_stay_on_one_side_of_every_split():
     X = pd.DataFrame({"a": [1, 1, 2, 3, 3, 4, 5, 6, 7, 8] * 3, "b": [0.5, 0.5, 1, 2, 2, 3, 4, 5, 6, None] * 3})
     groups = evaluate.same_rows(X)

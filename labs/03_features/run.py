@@ -25,6 +25,8 @@ WORDS = {
     "without stop words": features.words_without,
     "without stop words, negations kept": features.words_keeping_negations,
 }
+SQUARE_EDGE = 60
+OTHER_EDGES = (60, 100, 200, 250)  # the share of lost edges depends on the limit
 EDGE = 150  # length of the gradient from which a pixel of a photo counts as an edge
 
 
@@ -96,10 +98,12 @@ def main() -> None:
     kz.use()
     text = sentiment()
     square, co2 = synthetic.bright_square(), monthly_co2()
+    camera = pictures.camera()
     edges = {
-        "square": kept_edges(square, 60),
-        "photo of a cameraman": kept_edges(pictures.camera(), EDGE),
+        "square": kept_edges(square, SQUARE_EDGE),
+        "photo of a cameraman": kept_edges(camera, EDGE),
         "photo of coins": kept_edges(pictures.coins(), EDGE),
+        "photo of a cameraman, other limits": {str(limit): kept_edges(camera, limit) for limit in OTHER_EDGES},
     }
 
     fig = plt.figure(figsize=(12.5, 7.2))
