@@ -1,0 +1,184 @@
+{
+  "cars": 201,
+  "makes": 22,
+  "median price, $": 10295.0,
+  "random split": {
+    "median price": {
+      "error, $": {
+        "mean": 5499.2046,
+        "sd": 993.1438
+      },
+      "error of the median removed": 0.0,
+      "R2": {
+        "mean": -0.1536,
+        "sd": 0.1139
+      }
+    },
+    "line, one column": {
+      "error, $": {
+        "mean": 2847.6314,
+        "sd": 564.4663
+      },
+      "error of the median removed": 0.4822,
+      "R2": {
+        "mean": 0.7218,
+        "sd": 0.1035
+      }
+    },
+    "linear, all columns": {
+      "error, $": {
+        "mean": 1653.2278,
+        "sd": 268.1712
+      },
+      "error of the median removed": 0.6994,
+      "R2": {
+        "mean": 0.902,
+        "sd": 0.0345
+      }
+    },
+    "linear, log of price": {
+      "error, $": {
+        "mean": 1438.0903,
+        "sd": 293.8028
+      },
+      "error of the median removed": 0.7385,
+      "R2": {
+        "mean": 0.9051,
+        "sd": 0.0557
+      }
+    },
+    "random forest": {
+      "error, $": {
+        "mean": 1519.1687,
+        "sd": 260.5341
+      },
+      "error of the median removed": 0.7237,
+      "R2": {
+        "mean": 0.9084,
+        "sd": 0.0423
+      }
+    }
+  },
+  "make never seen": {
+    "median price": {
+      "error, $": {
+        "mean": 6131.8248,
+        "sd": 3046.7695
+      },
+      "error of the median removed": 0.0,
+      "R2": {
+        "mean": -0.5347,
+        "sd": 0.7945
+      }
+    },
+    "line, one column": {
+      "error, $": {
+        "mean": 3453.6382,
+        "sd": 1613.0241
+      },
+      "error of the median removed": 0.4368,
+      "R2": {
+        "mean": 0.4067,
+        "sd": 0.3397
+      }
+    },
+    "linear, all columns": {
+      "error, $": {
+        "mean": 3408.1505,
+        "sd": 1317.6783
+      },
+      "error of the median removed": 0.4442,
+      "R2": {
+        "mean": 0.4179,
+        "sd": 0.4174
+      }
+    },
+    "linear, log of price": {
+      "error, $": {
+        "mean": 2833.1512,
+        "sd": 1373.6068
+      },
+      "error of the median removed": 0.538,
+      "R2": {
+        "mean": 0.583,
+        "sd": 0.2392
+      }
+    },
+    "random forest": {
+      "error, $": {
+        "mean": 2604.328,
+        "sd": 1656.47
+      },
+      "error of the median removed": 0.5753,
+      "R2": {
+        "mean": 0.5076,
+        "sd": 0.6809
+      }
+    }
+  },
+  "log of price against price": {
+    "random split": {
+      "mean": -215.1375,
+      "margin": 227.127,
+      "verdict": "within noise"
+    },
+    "make never seen": {
+      "mean": -574.9993,
+      "margin": 536.3812,
+      "verdict": "larger than noise"
+    }
+  },
+  "forest against log of price": {
+    "random split": {
+      "mean": 81.0784,
+      "margin": 345.1716,
+      "verdict": "within noise"
+    },
+    "make never seen": {
+      "mean": -228.8231,
+      "margin": 1082.1397,
+      "verdict": "within noise"
+    }
+  },
+  "error added by a make never seen, $": {
+    "median price": {
+      "mean": 632.6202,
+      "margin": 3561.6756,
+      "verdict": "within noise"
+    },
+    "line, one column": {
+      "mean": 606.0068,
+      "margin": 1899.3878,
+      "verdict": "within noise"
+    },
+    "linear, all columns": {
+      "mean": 1754.9227,
+      "margin": 1494.5471,
+      "verdict": "larger than noise"
+    },
+    "linear, log of price": {
+      "mean": 1395.0609,
+      "margin": 1561.2183,
+      "verdict": "within noise"
+    },
+    "random forest": {
+      "mean": 1085.1594,
+      "margin": 1863.7056,
+      "verdict": "within noise"
+    }
+  },
+  "planted coefficients": {
+    "planted": {
+      "horsepower": 90.0,
+      "weight": 4.0,
+      "diesel": 2000.0
+    },
+    "found": {
+      "horsepower": 89.983,
+      "weight": 4.0286,
+      "diesel": 1958.9945
+    },
+    "scatter put in, $": 1500,
+    "scatter found, $": 1528.31
+  }
+}
