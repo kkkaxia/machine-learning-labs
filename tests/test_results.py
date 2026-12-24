@@ -8,6 +8,9 @@ import pytest
 from mllabs import report
 
 LABS = Path(__file__).parents[1] / "labs"
+RELATIVE, ABSOLUTE = 0.002, 0.001
+# Random forests differ a little between macOS and Linux, everything else gives the same four digits.
+FOREST, FOREST_DOLLARS, FOREST_WINS = 0.005, 3, 3
 
 
 @pytest.mark.parametrize("lab", ["02_preparation", "03_features", "04_logistic", "05_classifiers", "06_prices"])
@@ -25,9 +28,13 @@ def test_running_a_lab_again_gives_the_saved_numbers(lab, tmp_path):
 def _close(name: str, saved, found) -> bool:
     if isinstance(saved, str):
         return True  # the verdict follows from the mean and the margin, which are compared
-    # how often a model wins may move by a few splits when the libraries change
-    allowed = 5 if "times the best model" in name else 0.012
-    return found == pytest.approx(saved, rel=0.04, abs=allowed)
+    if "times the best model" in name:  # one of the five models is a forest
+        return abs(found - saved) <= FOREST_WINS
+    if isinstance(saved, int):
+        return found == saved
+    if "forest" in name:
+        return found == pytest.approx(saved, rel=RELATIVE, abs=FOREST_DOLLARS if "$" in name else FOREST)
+    return found == pytest.approx(saved, rel=RELATIVE, abs=ABSOLUTE)
 
 
 def _flat(value, name=""):

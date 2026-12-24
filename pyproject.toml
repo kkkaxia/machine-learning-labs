@@ -11,18 +11,18 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
-  "matplotlib>=3.9",
+  "matplotlib>=3.10",
   "nltk>=3.9",
-  "numpy>=2.0",
-  "pandas>=2.2",
-  "scikit-image>=0.25",
-  "scikit-learn>=1.6",
-  "scipy>=1.14",
-  "statsmodels>=0.14.4",
+  "numpy>=2.4.1",
+  "pandas>=3.0",
+  "scikit-image>=0.26",
+  "scikit-learn>=1.9",
+  "scipy>=1.17",
+  "statsmodels>=0.14.6",
 ]
 
 [project.optional-dependencies]
-dev = ["ipykernel>=6", "nbmake>=1.5", "pytest>=8", "ruff>=0.9"]
+dev = ["ipykernel>=7", "nbmake>=1.5.5", "pytest>=9", "ruff>=0.15"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
