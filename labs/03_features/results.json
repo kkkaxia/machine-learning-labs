@@ -1,0 +1,66 @@
+{
+  "sentiment": {
+    "sentences": 3000,
+    "largest class": 0.5,
+    "accuracy": {
+      "all words": {
+        "mean": 0.8203,
+        "sd": 0.0143
+      },
+      "stems": {
+        "mean": 0.8263,
+        "sd": 0.0156
+      },
+      "without stop words": {
+        "mean": 0.8024,
+        "sd": 0.0178
+      },
+      "without stop words, negations kept": {
+        "mean": 0.8341,
+        "sd": 0.0165
+      }
+    },
+    "against all words": {
+      "stems": {
+        "mean": 0.0061,
+        "margin": 0.0098,
+        "verdict": "within noise"
+      },
+      "without stop words": {
+        "mean": -0.0179,
+        "margin": 0.0178,
+        "verdict": "larger than noise"
+      },
+      "without stop words, negations kept": {
+        "mean": 0.0139,
+        "margin": 0.0162,
+        "verdict": "within noise"
+      }
+    },
+    "negations returned to the text": {
+      "mean": 0.0317,
+      "margin": 0.0175,
+      "verdict": "larger than noise"
+    }
+  },
+  "share of edges kept after clipping": {
+    "square": 0.5167,
+    "photo of a cameraman": 0.4976,
+    "photo of coins": 0.496
+  },
+  "seasons": {
+    "planted period": 12,
+    "found in the made-up series, trend removed": 12.0,
+    "found in the made-up series, trend left in": 240.0,
+    "months of CO2": 516,
+    "strongest period of CO2, trend removed": 12.0,
+    "strongest period of CO2, trend left in": 516.0,
+    "place of the year, trend removed": 1,
+    "place of the year, trend left in": 9
+  },
+  "variance kept by two components": {
+    "wine quality, 11 measurements": 0.4568,
+    "wine quality, row number added": 0.4308,
+    "the other wine table, 13 measurements": 0.5541
+  }
+}

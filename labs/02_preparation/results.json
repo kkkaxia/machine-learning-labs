@@ -1,0 +1,113 @@
+{
+  "noise": {
+    "10": {
+      "before the split": {
+        "mean": 0.5523,
+        "sd": 0.0559
+      },
+      "inside the pipeline": {
+        "mean": 0.487,
+        "sd": 0.069
+      }
+    },
+    "30": {
+      "before the split": {
+        "mean": 0.6177,
+        "sd": 0.0365
+      },
+      "inside the pipeline": {
+        "mean": 0.5057,
+        "sd": 0.0593
+      }
+    },
+    "100": {
+      "before the split": {
+        "mean": 0.6627,
+        "sd": 0.0402
+      },
+      "inside the pipeline": {
+        "mean": 0.4953,
+        "sd": 0.0694
+      }
+    },
+    "300": {
+      "before the split": {
+        "mean": 0.7083,
+        "sd": 0.0295
+      },
+      "inside the pipeline": {
+        "mean": 0.5023,
+        "sd": 0.0649
+      }
+    },
+    "1000": {
+      "before the split": {
+        "mean": 0.7293,
+        "sd": 0.0308
+      },
+      "inside the pipeline": {
+        "mean": 0.493,
+        "sd": 0.0627
+      }
+    },
+    "3000": {
+      "before the split": {
+        "mean": 0.757,
+        "sd": 0.0358
+      },
+      "inside the pipeline": {
+        "mean": 0.4947,
+        "sd": 0.067
+      }
+    },
+    "10000": {
+      "before the split": {
+        "mean": 0.779,
+        "sd": 0.033
+      },
+      "inside the pipeline": {
+        "mean": 0.4913,
+        "sd": 0.054
+      }
+    }
+  },
+  "noise, 20 columns kept of 10000": {
+    "before the split": {
+      "mean": 0.8993,
+      "sd": 0.0408
+    },
+    "inside the pipeline": {
+      "mean": 0.4923,
+      "sd": 0.0586
+    }
+  },
+  "patients": {
+    "rows": 3772,
+    "columns": 22,
+    "before the split": {
+      "mean": 0.9471,
+      "sd": 0.0189
+    },
+    "inside the pipeline": {
+      "mean": 0.947,
+      "sd": 0.0189
+    },
+    "gain from the leak": {
+      "mean": 0.0,
+      "margin": 0.0001,
+      "verdict": "within noise"
+    }
+  },
+  "one wrong age": {
+    "largest age": 455.0,
+    "largest possible age": 94.0,
+    "largest scaled value of the others": 0.2048,
+    "median with the error": 54.0,
+    "median without it": 54.0
+  },
+  "filling T3": {
+    "missing": 769,
+    "outliers before filling": 189,
+    "outliers after filling": 456
+  }
+}
