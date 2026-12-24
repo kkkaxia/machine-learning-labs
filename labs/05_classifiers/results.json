@@ -1,0 +1,236 @@
+{
+  "wine, repeated rows": {
+    "rows": 1599,
+    "different wines": 1359,
+    "models": {
+      "largest class": {
+        "copies on both sides": {
+          "mean": 0.2117,
+          "sd": 0.0002
+        },
+        "copies on one side": {
+          "mean": 0.2117,
+          "sd": 0.0002
+        },
+        "gain from copies": {
+          "mean": 0.0,
+          "margin": 0.0003,
+          "verdict": "within noise"
+        }
+      },
+      "decision tree": {
+        "copies on both sides": {
+          "mean": 0.552,
+          "sd": 0.0285
+        },
+        "copies on one side": {
+          "mean": 0.5223,
+          "sd": 0.0307
+        },
+        "gain from copies": {
+          "mean": 0.0297,
+          "margin": 0.0466,
+          "verdict": "within noise"
+        }
+      },
+      "logistic regression": {
+        "copies on both sides": {
+          "mean": 0.5695,
+          "sd": 0.0192
+        },
+        "copies on one side": {
+          "mean": 0.5711,
+          "sd": 0.0269
+        },
+        "gain from copies": {
+          "mean": -0.0016,
+          "margin": 0.0368,
+          "verdict": "within noise"
+        }
+      },
+      "SVM": {
+        "copies on both sides": {
+          "mean": 0.6,
+          "sd": 0.0208
+        },
+        "copies on one side": {
+          "mean": 0.5775,
+          "sd": 0.0275
+        },
+        "gain from copies": {
+          "mean": 0.0226,
+          "margin": 0.0383,
+          "verdict": "within noise"
+        }
+      },
+      "random forest": {
+        "copies on both sides": {
+          "mean": 0.6931,
+          "sd": 0.0234
+        },
+        "copies on one side": {
+          "mean": 0.5994,
+          "sd": 0.033
+        },
+        "gain from copies": {
+          "mean": 0.0936,
+          "margin": 0.0449,
+          "verdict": "larger than noise"
+        }
+      },
+      "k-NN": {
+        "copies on both sides": {
+          "mean": 0.6835,
+          "sd": 0.0211
+        },
+        "copies on one side": {
+          "mean": 0.5825,
+          "sd": 0.0331
+        },
+        "gain from copies": {
+          "mean": 0.1011,
+          "margin": 0.0436,
+          "verdict": "larger than noise"
+        }
+      }
+    }
+  },
+  "wine, single splits": {
+    "splits": 100,
+    "wines in a test part": 272,
+    "F1": {
+      "decision tree": {
+        "mean": 0.5344,
+        "sd": 0.0331
+      },
+      "logistic regression": {
+        "mean": 0.5684,
+        "sd": 0.0305
+      },
+      "SVM": {
+        "mean": 0.5827,
+        "sd": 0.029
+      },
+      "random forest": {
+        "mean": 0.5988,
+        "sd": 0.0301
+      },
+      "k-NN": {
+        "mean": 0.5784,
+        "sd": 0.0318
+      }
+    },
+    "k-NN, lowest and highest": [
+      0.4964,
+      0.6677
+    ],
+    "times the best model": {
+      "decision tree": 1,
+      "logistic regression": 11,
+      "SVM": 15,
+      "random forest": 54,
+      "k-NN": 19
+    },
+    "forest against k-NN": {
+      "mean": 0.0205,
+      "margin": 0.0306,
+      "verdict": "within noise"
+    },
+    "forest against tree": {
+      "mean": 0.0644,
+      "margin": 0.0345,
+      "verdict": "larger than noise"
+    }
+  },
+  "wine, search for SVM parameters": {
+    "combinations": 42,
+    "score promised by the search": {
+      "mean": 0.5944,
+      "sd": 0.0126
+    },
+    "the same model on unseen wines": {
+      "mean": 0.5708,
+      "sd": 0.0302
+    },
+    "default parameters on unseen wines": {
+      "mean": 0.5816,
+      "sd": 0.0344
+    },
+    "promised too much": {
+      "mean": 0.0237,
+      "margin": 0.0538,
+      "verdict": "within noise"
+    },
+    "gain from tuning": {
+      "mean": -0.0109,
+      "margin": 0.0173,
+      "verdict": "within noise"
+    }
+  },
+  "iris": {
+    "accuracy": {
+      "largest class": {
+        "mean": 0.3333,
+        "sd": 0.0
+      },
+      "decision tree": {
+        "mean": 0.944,
+        "sd": 0.0459
+      },
+      "logistic regression": {
+        "mean": 0.956,
+        "sd": 0.0405
+      },
+      "SVM": {
+        "mean": 0.96,
+        "sd": 0.0385
+      },
+      "random forest": {
+        "mean": 0.9467,
+        "sd": 0.0471
+      },
+      "k-NN": {
+        "mean": 0.952,
+        "sd": 0.0398
+      }
+    },
+    "first against last": {
+      "mean": 0.016,
+      "margin": 0.034,
+      "verdict": "within noise"
+    }
+  },
+  "known answers": {
+    "two clouds, best possible": 0.8413,
+    "two clouds": {
+      "largest class": 0.5,
+      "decision tree": 0.8035,
+      "logistic regression": 0.828,
+      "SVM": 0.8185,
+      "random forest": 0.818,
+      "k-NN": 0.822
+    },
+    "random labels": {
+      "0% copied": {
+        "by formula": 0.5,
+        "copies on both sides": 0.4954,
+        "copies on one side": 0.506
+      },
+      "25% copied": {
+        "by formula": 0.66,
+        "copies on both sides": 0.6581,
+        "copies on one side": 0.5027
+      },
+      "50% copied": {
+        "by formula": 0.7667,
+        "copies on both sides": 0.7592,
+        "copies on one side": 0.4721
+      },
+      "100% copied": {
+        "by formula": 0.9,
+        "copies on both sides": 0.9016,
+        "copies on one side": 0.501
+      }
+    }
+  }
+}

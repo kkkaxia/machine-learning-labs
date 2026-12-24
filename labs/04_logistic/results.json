@@ -1,0 +1,233 @@
+{
+  "tables": {
+    "thyroid tests, sick": {
+      "rows": 3772,
+      "share of rare cases": 0.0612,
+      "accuracy of always answering no": 0.9388,
+      "threshold 0.5": {
+        "accuracy": {
+          "mean": 0.9672,
+          "sd": 0.0041
+        },
+        "recall": {
+          "mean": 0.6054,
+          "sd": 0.0596
+        },
+        "precision": {
+          "mean": 0.813,
+          "sd": 0.0465
+        },
+        "roc_auc": {
+          "mean": 0.95,
+          "sd": 0.0187
+        }
+      },
+      "balanced weights": {
+        "accuracy": {
+          "mean": 0.8978,
+          "sd": 0.0109
+        },
+        "recall": {
+          "mean": 0.8728,
+          "sd": 0.04
+        },
+        "precision": {
+          "mean": 0.3631,
+          "sd": 0.0275
+        },
+        "roc_auc": {
+          "mean": 0.9499,
+          "sd": 0.017
+        }
+      },
+      "AUC gained by balanced weights": {
+        "mean": -0.0001,
+        "margin": 0.0088,
+        "verdict": "within noise"
+      },
+      "threshold for 90% recall": {
+        "threshold": {
+          "mean": 0.042,
+          "sd": 0.0167
+        },
+        "recall": {
+          "mean": 0.8935,
+          "sd": 0.0515
+        },
+        "precision": {
+          "mean": 0.2953,
+          "sd": 0.0342
+        },
+        "accuracy": {
+          "mean": 0.8597,
+          "sd": 0.0247
+        },
+        "reported": {
+          "mean": 0.1885,
+          "sd": 0.03
+        }
+      }
+    },
+    "phone company, left": {
+      "rows": 2850,
+      "share of rare cases": 0.1565,
+      "accuracy of always answering no": 0.8435,
+      "threshold 0.5": {
+        "accuracy": {
+          "mean": 0.897,
+          "sd": 0.0096
+        },
+        "recall": {
+          "mean": 0.4618,
+          "sd": 0.0568
+        },
+        "precision": {
+          "mean": 0.798,
+          "sd": 0.0609
+        },
+        "roc_auc": {
+          "mean": 0.9329,
+          "sd": 0.0104
+        }
+      },
+      "balanced weights": {
+        "accuracy": {
+          "mean": 0.8449,
+          "sd": 0.0121
+        },
+        "recall": {
+          "mean": 0.8753,
+          "sd": 0.0311
+        },
+        "precision": {
+          "mean": 0.5033,
+          "sd": 0.0216
+        },
+        "roc_auc": {
+          "mean": 0.9338,
+          "sd": 0.0103
+        }
+      },
+      "AUC gained by balanced weights": {
+        "mean": 0.0009,
+        "margin": 0.0018,
+        "verdict": "within noise"
+      },
+      "threshold for 90% recall": {
+        "threshold": {
+          "mean": 0.1336,
+          "sd": 0.0111
+        },
+        "recall": {
+          "mean": 0.9053,
+          "sd": 0.0346
+        },
+        "precision": {
+          "mean": 0.4667,
+          "sd": 0.0208
+        },
+        "accuracy": {
+          "mean": 0.8226,
+          "sd": 0.0137
+        },
+        "reported": {
+          "mean": 0.3043,
+          "sd": 0.0203
+        }
+      }
+    },
+    "tumours, malignant": {
+      "rows": 569,
+      "share of rare cases": 0.3726,
+      "accuracy of always answering no": 0.6274,
+      "threshold 0.5": {
+        "accuracy": {
+          "mean": 0.9747,
+          "sd": 0.0151
+        },
+        "recall": {
+          "mean": 0.9518,
+          "sd": 0.0309
+        },
+        "precision": {
+          "mean": 0.9799,
+          "sd": 0.0202
+        },
+        "roc_auc": {
+          "mean": 0.9939,
+          "sd": 0.0065
+        }
+      },
+      "balanced weights": {
+        "accuracy": {
+          "mean": 0.9705,
+          "sd": 0.0127
+        },
+        "recall": {
+          "mean": 0.9584,
+          "sd": 0.0285
+        },
+        "precision": {
+          "mean": 0.9628,
+          "sd": 0.0228
+        },
+        "roc_auc": {
+          "mean": 0.9933,
+          "sd": 0.0067
+        }
+      },
+      "AUC gained by balanced weights": {
+        "mean": -0.0006,
+        "margin": 0.0008,
+        "verdict": "within noise"
+      },
+      "threshold for 90% recall": {
+        "threshold": {
+          "mean": 0.7956,
+          "sd": 0.0482
+        },
+        "recall": {
+          "mean": 0.8942,
+          "sd": 0.0451
+        },
+        "precision": {
+          "mean": 0.9989,
+          "sd": 0.0054
+        },
+        "accuracy": {
+          "mean": 0.9603,
+          "sd": 0.0171
+        },
+        "reported": {
+          "mean": 0.3335,
+          "sd": 0.0179
+        }
+      }
+    }
+  },
+  "age groups added to age": {
+    "without": {
+      "mean": 0.95,
+      "sd": 0.0187
+    },
+    "with": {
+      "mean": 0.9495,
+      "sd": 0.0186
+    },
+    "gain": {
+      "mean": -0.0006,
+      "margin": 0.0013,
+      "verdict": "within noise"
+    }
+  },
+  "random model, 256 good and 400 bad samples": {
+    "sd by formula": 0.0231,
+    "sd of random answers": 0.0228
+  },
+  "known costs": {
+    "best threshold by formula": 0.1,
+    "best threshold found": 0.1,
+    "cost at the formula": 0.4422,
+    "cost at 0.5": 0.7567
+  }
+}

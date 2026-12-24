@@ -1,0 +1,360 @@
+{
+  "cars": 201,
+  "makes": 22,
+  "median price, $": 10295.0,
+  "random split": {
+    "median price": {
+      "error, $": {
+        "mean": 5496.4875,
+        "sd": 744.5605
+      },
+      "error of the median removed": 0.0,
+      "R2": {
+        "mean": -0.1489,
+        "sd": 0.0965
+      }
+    },
+    "line, one column": {
+      "error, $": {
+        "mean": 2835.1393,
+        "sd": 495.2594
+      },
+      "error of the median removed": 0.4842,
+      "R2": {
+        "mean": 0.7236,
+        "sd": 0.1566
+      }
+    },
+    "linear regression": {
+      "error, $": {
+        "mean": 1795.4876,
+        "sd": 268.8696
+      },
+      "error of the median removed": 0.6733,
+      "R2": {
+        "mean": 0.8772,
+        "sd": 0.0644
+      }
+    },
+    "ridge": {
+      "error, $": {
+        "mean": 1686.7493,
+        "sd": 250.5523
+      },
+      "error of the median removed": 0.6931,
+      "R2": {
+        "mean": 0.9012,
+        "sd": 0.0373
+      }
+    },
+    "ridge, log of price": {
+      "error, $": {
+        "mean": 1523.8508,
+        "sd": 331.6507
+      },
+      "error of the median removed": 0.7228,
+      "R2": {
+        "mean": 0.8951,
+        "sd": 0.054
+      }
+    },
+    "random forest": {
+      "error, $": {
+        "mean": 1590.0762,
+        "sd": 269.4437
+      },
+      "error of the median removed": 0.7107,
+      "R2": {
+        "mean": 0.9034,
+        "sd": 0.0447
+      }
+    }
+  },
+  "make never seen": {
+    "median price": {
+      "error, $": {
+        "mean": 6131.8248,
+        "sd": 3046.7695
+      },
+      "error of the median removed": 0.0,
+      "R2": {
+        "mean": -0.5347,
+        "sd": 0.7945
+      }
+    },
+    "line, one column": {
+      "error, $": {
+        "mean": 3453.6382,
+        "sd": 1613.0241
+      },
+      "error of the median removed": 0.4368,
+      "R2": {
+        "mean": 0.4067,
+        "sd": 0.3397
+      }
+    },
+    "linear regression": {
+      "error, $": {
+        "mean": 4026.7964,
+        "sd": 1553.7404
+      },
+      "error of the median removed": 0.3433,
+      "R2": {
+        "mean": 0.1739,
+        "sd": 0.6721
+      }
+    },
+    "ridge": {
+      "error, $": {
+        "mean": 3408.1505,
+        "sd": 1317.6783
+      },
+      "error of the median removed": 0.4442,
+      "R2": {
+        "mean": 0.4179,
+        "sd": 0.4174
+      }
+    },
+    "ridge, log of price": {
+      "error, $": {
+        "mean": 2833.1512,
+        "sd": 1373.6068
+      },
+      "error of the median removed": 0.538,
+      "R2": {
+        "mean": 0.583,
+        "sd": 0.2392
+      }
+    },
+    "random forest": {
+      "error, $": {
+        "mean": 2604.328,
+        "sd": 1656.47
+      },
+      "error of the median removed": 0.5753,
+      "R2": {
+        "mean": 0.5076,
+        "sd": 0.6809
+      }
+    }
+  },
+  "differences, $": {
+    "error added by a make never seen, median price": {
+      "mean": 635.3373,
+      "margin": 3485.9611,
+      "verdict": "within noise"
+    },
+    "error added by a make never seen, line, one column": {
+      "mean": 618.4988,
+      "margin": 1875.3869,
+      "verdict": "within noise"
+    },
+    "error added by a make never seen, linear regression": {
+      "mean": 2231.3087,
+      "margin": 1752.5598,
+      "verdict": "larger than noise"
+    },
+    "error added by a make never seen, ridge": {
+      "mean": 1721.4012,
+      "margin": 1490.7653,
+      "verdict": "larger than noise"
+    },
+    "error added by a make never seen, ridge, log of price": {
+      "mean": 1309.3003,
+      "margin": 1570.5556,
+      "verdict": "within noise"
+    },
+    "error added by a make never seen, random forest": {
+      "mean": 1014.2518,
+      "margin": 1865.2699,
+      "verdict": "within noise"
+    },
+    "ridge against linear regression, random split": {
+      "mean": -108.7384,
+      "margin": 205.7663,
+      "verdict": "within noise"
+    },
+    "ridge against linear regression, make never seen": {
+      "mean": -618.6459,
+      "margin": 756.7798,
+      "verdict": "within noise"
+    },
+    "ridge, log of price against ridge, random split": {
+      "mean": -162.8984,
+      "margin": 221.8132,
+      "verdict": "within noise"
+    },
+    "ridge, log of price against ridge, make never seen": {
+      "mean": -574.9993,
+      "margin": 536.3812,
+      "verdict": "larger than noise"
+    },
+    "random forest against ridge, log of price, random split": {
+      "mean": 66.2254,
+      "margin": 263.3002,
+      "verdict": "within noise"
+    },
+    "random forest against ridge, log of price, make never seen": {
+      "mean": -228.8231,
+      "margin": 1082.1397,
+      "verdict": "within noise"
+    }
+  },
+  "divided in other ways, $": {
+    "ways of dividing the cars": 10,
+    "error, lowest and highest": {
+      "random split": {
+        "median price": [
+          5471.9412,
+          5505.1533
+        ],
+        "line, one column": [
+          2820.3585,
+          2916.1544
+        ],
+        "linear regression": [
+          1773.9925,
+          1968.7343
+        ],
+        "ridge": [
+          1622.8156,
+          1796.7715
+        ],
+        "ridge, log of price": [
+          1476.6209,
+          1585.0911
+        ],
+        "random forest": [
+          1498.2617,
+          1569.2467
+        ]
+      },
+      "make never seen": {
+        "median price": [
+          5764.5518,
+          6510.9929
+        ],
+        "line, one column": [
+          3177.173,
+          3747.2961
+        ],
+        "linear regression": [
+          3779.9821,
+          4283.8856
+        ],
+        "ridge": [
+          3247.3963,
+          3566.8894
+        ],
+        "ridge, log of price": [
+          2738.8247,
+          3067.9245
+        ],
+        "random forest": [
+          2373.9298,
+          2694.3646
+        ]
+      }
+    },
+    "answers": {
+      "error added by a make never seen, median price": {
+        "lowest and highest": [
+          284.6957,
+          1010.808
+        ],
+        "times larger than noise": 0
+      },
+      "error added by a make never seen, line, one column": {
+        "lowest and highest": [
+          356.8145,
+          894.4981
+        ],
+        "times larger than noise": 0
+      },
+      "error added by a make never seen, linear regression": {
+        "lowest and highest": [
+          1971.7927,
+          2479.3827
+        ],
+        "times larger than noise": 10
+      },
+      "error added by a make never seen, ridge": {
+        "lowest and highest": [
+          1509.4589,
+          1920.6613
+        ],
+        "times larger than noise": 9
+      },
+      "error added by a make never seen, ridge, log of price": {
+        "lowest and highest": [
+          1181.6735,
+          1540.4774
+        ],
+        "times larger than noise": 4
+      },
+      "error added by a make never seen, random forest": {
+        "lowest and highest": [
+          869.2745,
+          1196.1029
+        ],
+        "times larger than noise": 0
+      },
+      "ridge against linear regression, random split": {
+        "lowest and highest": [
+          -207.6806,
+          -81.4848
+        ],
+        "times larger than noise": 0
+      },
+      "ridge against linear regression, make never seen": {
+        "lowest and highest": [
+          -855.9769,
+          -452.1588
+        ],
+        "times larger than noise": 5
+      },
+      "ridge, log of price against ridge, random split": {
+        "lowest and highest": [
+          -216.8849,
+          -127.8823
+        ],
+        "times larger than noise": 0
+      },
+      "ridge, log of price against ridge, make never seen": {
+        "lowest and highest": [
+          -635.1652,
+          -382.696
+        ],
+        "times larger than noise": 2
+      },
+      "random forest against ridge, log of price, random split": {
+        "lowest and highest": [
+          -85.8292,
+          92.6258
+        ],
+        "times larger than noise": 0
+      },
+      "random forest against ridge, log of price, make never seen": {
+        "lowest and highest": [
+          -575.3811,
+          -62.7687
+        ],
+        "times larger than noise": 0
+      }
+    }
+  },
+  "planted coefficients": {
+    "planted": {
+      "horsepower": 90.0,
+      "weight": 4.0,
+      "diesel": 2000.0
+    },
+    "found": {
+      "horsepower": 89.983,
+      "weight": 4.0286,
+      "diesel": 1958.9945
+    },
+    "scatter put in, $": 1500,
+    "scatter found, $": 1528.31
+  }
+}

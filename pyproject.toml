@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mllabs"
+version = "1.0.0"
+description = "Five machine learning labs: every model next to the simplest guess, every evaluation mistake measured"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+  "matplotlib>=3.10",
+  "nltk>=3.9",
+  "numpy>=2.4.1",
+  "pandas>=3.0",
+  "scikit-image>=0.26",
+  "scikit-learn>=1.9",
+  "scipy>=1.17",
+  "statsmodels>=0.14.6",
+]
+
+[project.optional-dependencies]
+dev = ["ipykernel>=7", "nbmake>=1.5.5", "pytest>=9", "ruff>=0.15"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mllabs = ["fonts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
