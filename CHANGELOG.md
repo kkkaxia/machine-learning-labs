@@ -2,6 +2,13 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.0.1] - 2026-12-25
+
+### Fixed
+
+- README: `python3 -m venv .venv` instead of `python -m venv .venv`. A clean macOS has no `python` command until the environment is active.
+- Page of lab 5: a fifth of the test parts have 271 wines, the others 272. The page said 272 for all. No score changes.
+
 ## [1.0.0] - 2026-12-24
 
 ### Changed

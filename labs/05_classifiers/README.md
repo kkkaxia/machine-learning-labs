@@ -23,7 +23,7 @@ The models that remember single rows gain the most. On random labels the effect 
 
 ## One split is not enough
 
-Five models were compared on 100 different test parts of 272 wines, each time with copies removed.
+Five models were compared on 100 different test parts of 271 or 272 wines, each time with copies removed.
 
 - k-NN scored from 0.496 to 0.668 depending on the split. The first version got 0.654 on one test part and 0.606 in cross-validation, and it said
   that the first number was too high.

@@ -68,7 +68,7 @@ Pierwsze wersje to notatniki. W późniejszych był już pipeline i walidacja kr
 ```bash
 git clone https://github.com/kkkaxia/machine-learning-labs.git
 cd machine-learning-labs
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 python labs/02_preparation/run.py
 ```
