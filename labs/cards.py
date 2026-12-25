@@ -1,5 +1,7 @@
 """Draws the pictures for the table in the main README, all of the same size.
 
+The picture of lab 5 is the animation docs/splits.gif, drawn by labs/05_classifiers/animate.py.
+
 python labs/cards.py
 """
 
@@ -71,20 +73,6 @@ def rare_cases(ax) -> None:
     ax.set_axis_off()
 
 
-def copied_rows(ax) -> None:
-    found = report.load(LABS / "05_classifiers")["wine, repeated rows"]["models"]
-    for y, name in enumerate(("random forest", "k-NN", "SVM", "logistic regression")):
-        one, both = (found[name][k]["mean"] * 100 for k in ("copies on one side", "copies on both sides"))
-        ax.plot([one, both], [y, y], color=kz.QUIET, linewidth=8)
-        ax.plot(both, y, "o", color=kz.SERIES[1], markersize=19)
-        ax.plot(one, y, "o", color=kz.SERIES[0], markersize=19)
-        ax.text(54.5, y, name, fontsize=17, ha="right", va="center_baseline")
-    ax.text(both, -0.75, "honest", fontsize=15, color=kz.SERIES[0], ha="left")
-    ax.text(70.5, -0.75, "with copies", fontsize=15, color=kz.SERIES[1], ha="right")
-    ax.set(xlim=(42, 71), ylim=(3.5, -1.1))
-    ax.set_axis_off()
-
-
 def new_makes(ax) -> None:
     """Every car priced by a model that has not seen its make."""
     X, price = data.cars()
@@ -116,7 +104,6 @@ def main() -> None:
     card("02_preparation", random_columns, (0.07, 0.05, 0.73, 0.82))
     card("03_features", lost_edges, (0, 0, 1, 1))
     card("04_logistic", rare_cases, (0.08, 0.08, 0.84, 0.84))
-    card("05_classifiers", copied_rows, (0.02, 0.05, 0.96, 0.9))
     card("06_prices", new_makes, (0.14, 0.19, 0.82, 0.77))
     card("07_mistakes", all_mistakes, (0.05, 0.12, 0.9, 0.84))
 

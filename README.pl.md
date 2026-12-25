@@ -26,7 +26,7 @@ Opisy laboratoriów są po angielsku.
 </tr>
 <tr>
 <td><a href="labs/04_logistic/README.md"><img src="docs/cards/04_logistic.png" alt="Dwa słupki: 97% poprawnych odpowiedzi, 61% znalezionych chorych" width="100%"></a><br><b><a href="labs/04_logistic/README.md">4. Regresja logistyczna</a></b><br>Dokładność 97%, a 39% chorych jest pominiętych. Niższy próg znajduje 89% z nich, ale tylko 30% zgłoszeń jest wtedy trafnych.</td>
-<td><a href="labs/05_classifiers/README.md"><img src="docs/cards/05_classifiers.png" alt="Wyniki czterech klasyfikatorów z powtórzonymi wierszami i bez nich" width="100%"></a><br><b><a href="labs/05_classifiers/README.md">5. Porównanie klasyfikatorów</a></b><br>W 100 pojedynczych podziałach każdy z pięciu modeli choć raz był najlepszy.</td>
+<td><a href="labs/05_classifiers/README.md"><img src="docs/splits.gif" alt="Animacja: F1 na 100 kolejnych częściach testowych. Las losowy jest najlepszy w 54 z nich, k-NN w 19, SVM w 15, regresja logistyczna w 11, a drzewo decyzyjne w 1" width="100%"></a><br><b><a href="labs/05_classifiers/README.md">5. Porównanie klasyfikatorów</a></b><br>W 100 pojedynczych podziałach każdy z pięciu modeli choć raz był najlepszy.</td>
 </tr>
 <tr>
 <td><a href="labs/06_prices/README.md"><img src="docs/cards/06_prices.png" alt="Cena przewidziana i prawdziwa dla 201 samochodów, każda marka przewidziana bez wcześniejszych przykładów" width="100%"></a><br><b><a href="labs/06_prices/README.md">6. Ceny samochodów</a></b><br>Regresja liniowa myli się średnio o 1795 dolarów, a dla nieznanych marek o 4027 (wykres). Mediana ceny myli się o 5496.</td>
