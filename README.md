@@ -24,7 +24,7 @@ One of them makes a model look 78% accurate on random numbers, where the right a
 </tr>
 <tr>
 <td><a href="labs/04_logistic/README.md"><img src="docs/cards/04_logistic.png" alt="Two bars: 97% right answers, 61% of the sick patients found" width="100%"></a><br><b><a href="labs/04_logistic/README.md">4. Logistic regression</a></b><br>97% accuracy, and 39% of the sick patients are missed. A lower threshold finds 89% of them, but only 30% of its reports are right.</td>
-<td><a href="labs/05_classifiers/README.md"><img src="docs/cards/05_classifiers.png" alt="Scores of four classifiers with copied rows and without them" width="100%"></a><br><b><a href="labs/05_classifiers/README.md">5. Comparing classifiers</a></b><br>In 100 single splits every one of five models was the best at least once.</td>
+<td><a href="labs/05_classifiers/README.md"><img src="docs/splits.gif" alt="Animation of F1 on 100 test parts, one after another. The random forest is the best in 54 of them, k-NN in 19, SVM in 15, logistic regression in 11 and the decision tree in 1" width="100%"></a><br><b><a href="labs/05_classifiers/README.md">5. Comparing classifiers</a></b><br>In 100 single splits every one of five models was the best at least once.</td>
 </tr>
 <tr>
 <td><a href="labs/06_prices/README.md"><img src="docs/cards/06_prices.png" alt="Predicted price against the real price of 201 cars, every make predicted without seeing it before" width="100%"></a><br><b><a href="labs/06_prices/README.md">6. Prices of cars</a></b><br>Linear regression errs by 1795 dollars on average, and by 4027 for makes it has never seen (chart). The median price errs by 5496.</td>
@@ -66,7 +66,7 @@ The first versions are notebooks. The later ones already used pipelines and cros
 ```bash
 git clone https://github.com/kkkaxia/machine-learning-labs.git
 cd machine-learning-labs
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 python labs/02_preparation/run.py
 ```

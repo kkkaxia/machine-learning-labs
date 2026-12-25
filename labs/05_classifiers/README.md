@@ -23,7 +23,9 @@ The models that remember single rows gain the most. On random labels the effect 
 
 ## One split is not enough
 
-Five models were compared on 100 different test parts of 272 wines, each time with copies removed.
+Five models were compared on 100 different test parts of 271 or 272 wines, each time with copies removed.
+
+<img src="../../docs/splits.gif" alt="Animation of F1 on 100 test parts, one after another. The random forest is the best in 54 of them, k-NN in 19, SVM in 15, logistic regression in 11 and the decision tree in 1" width="100%">
 
 - k-NN scored from 0.496 to 0.668 depending on the split. The first version got 0.654 on one test part and 0.606 in cross-validation, and it said
   that the first number was too high.
@@ -47,4 +49,5 @@ Two overlapping clouds of points have a known limit of 84.1%, which no classifie
 ## Code
 
 [`src/mllabs/models.py`](../../src/mllabs/models.py) and [`src/mllabs/synthetic.py`](../../src/mllabs/synthetic.py), run with
-`python labs/05_classifiers/run.py`.
+`python labs/05_classifiers/run.py`. It also writes [`splits.csv`](splits.csv), the scores of the five models in every split.
+[`animate.py`](animate.py) draws the animation from that file.

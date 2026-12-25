@@ -2,6 +2,20 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.0.1] - 2026-12-25
+
+### Added
+
+- `docs/splits.gif`: five models on 100 test parts, one after another, with the number of times each was the best. It takes the place of the card of
+  lab 5 in both READMEs.
+- `labs/05_classifiers/splits.csv`: F1 of the five models in every split. `labs/05_classifiers/animate.py` draws the animation from it without training.
+- Tests that compare the wins in the animation and in its description with the saved scores.
+
+### Fixed
+
+- README: `python3 -m venv .venv` instead of `python -m venv .venv`. A clean macOS has no `python` command until the environment is active.
+- Page of lab 5: a fifth of the test parts have 271 wines, the others 272. The page said 272 for all. No score changes.
+
 ## [1.0.0] - 2026-12-24
 
 ### Changed
