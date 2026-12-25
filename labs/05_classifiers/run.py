@@ -7,6 +7,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.neighbors import KNeighborsClassifier
 
@@ -44,11 +45,16 @@ def different_wines():
 
 
 def single_splits() -> dict:
-    """How far one test part may lie from the average, and how often it points at another best model."""
+    """How far one test part may lie from the average, and how often it points at another best model.
+
+    The scores of every split go to splits.csv, from which animate.py draws them. Four digits are not enough
+    there: in one split they make the two best models equal.
+    """
     X, y = different_wines()
     splits = evaluate.make_splits(y, repeats=SINGLE_SPLITS // 5)
     chosen = {n: m for n, m in models.classifiers(trees=TREES).items() if n != models.BASELINE}
     found = {name: evaluate.scores(model, X, y, splits, F1)[F1] for name, model in chosen.items()}
+    pd.DataFrame(found).to_csv(HERE / "splits.csv", index=False, float_format="%.6f", lineterminator="\n")
     table = np.array(list(found.values()))
     winners = [list(found)[i] for i in table.argmax(axis=0)]
     k = found["k-NN"]
